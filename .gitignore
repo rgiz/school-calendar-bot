@@ -1,0 +1,12 @@
+.env
+credentials/
+*.pyc
+__pycache__/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+bot.db
+config/channels.yaml

@@ -1,0 +1,45 @@
+# channels.example.yaml — copy to channels.yaml and fill in your own values.
+#
+# Each channel represents one Telegram group (or WhatsApp recipient list).
+# You can have as many channels as you like — one per year group, team, etc.
+#
+# Required per channel:
+#   id              — short identifier, uppercased, used for env var lookup
+#                     e.g. id: "Y2" → bot token read from TELEGRAM_BOT_TOKEN_Y2
+#   name            — human-readable name, shown in notification headers
+#   telegram_chat_id — negative integer chat ID of the Telegram group
+#                     (run scripts/get_chat_id.py to discover this)
+#   calendar_ids    — list of Google Calendar IDs to monitor for this channel
+#                     (found in Google Calendar settings → Integrate calendar)
+#   event_types     — reminder rules; "default" applies to all events
+
+channels:
+  - id: "Y1"
+    name: "Year 1"
+    telegram_chat_id: "-100xxxxxxxxxx"        # replace with real group chat ID
+    calendar_ids:
+      - "your_shared_school_calendar_id@group.calendar.google.com"
+      - "your_year1_specific_calendar_id@group.calendar.google.com"
+    event_types:
+      - name: "default"
+        reminder_hours_before: 24             # kept for reference; reminders fire at 5pm daily
+
+  - id: "Y2"
+    name: "Year 2"
+    telegram_chat_id: "-100xxxxxxxxxx"
+    calendar_ids:
+      - "your_shared_school_calendar_id@group.calendar.google.com"
+      - "your_year2_specific_calendar_id@group.calendar.google.com"
+    event_types:
+      - name: "default"
+        reminder_hours_before: 24
+
+  - id: "R"
+    name: "Reception"
+    telegram_chat_id: "-100xxxxxxxxxx"
+    calendar_ids:
+      - "your_shared_school_calendar_id@group.calendar.google.com"
+      - "your_reception_specific_calendar_id@group.calendar.google.com"
+    event_types:
+      - name: "default"
+        reminder_hours_before: 24
